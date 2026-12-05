@@ -1,6 +1,6 @@
 // Offline: everything the app needs is kept on the phone. The page itself is asked from the network first
 // (so a new version arrives on the next launch); the rest is versioned and served from the cache.
-const V = '1796476818', CACHE = 'ff-' + V, FILES = ["./", "index.html", "app.js?v=1796476818", "ffcore.wasm?v=1796476818", "icon-180.png", "icon-512.png", "manifest.json"];
+const V = '1796489510', CACHE = 'ff-' + V, FILES = ["./", "index.html", "app.js?v=1796489510", "ffcore.wasm?v=1796489510", "icon-180.png", "icon-512.png", "manifest.json"];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('ff-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
