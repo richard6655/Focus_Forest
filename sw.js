@@ -5,7 +5,7 @@
 // __V__ (a hash of the files) and __FILES__.
 // Notifications (Web Push, sent by the old app's Firebase functions): "about to wither", and later the
 // co-focus invites. iOS needs every push to show a notification; a tap brings the app to the front.
-const V = "317530e9c561", CACHE = 'ff2-' + V, FILES = ["./","favicon-32.png","hut.glb","hut.json","icon-1024.png","icon-180.png","icon-192.png","icon-512-maskable.png","icon-512.png","index.html","launch/launch-1179x2556.png","launch/launch-1206x2622.png","launch/launch-1290x2796.png","launch/launch-1320x2868.png","launch/launch-2556x1179.png","launch/launch-2622x1206.png","launch/launch-2796x1290.png","launch/launch-2868x1320.png","lib/fb.js","manifest.json","room.glb","room.json"];
+const V = "a1dd99c4eb09", CACHE = 'ff2-' + V, FILES = ["./","favicon-32.png","hut.glb","hut.json","icon-1024.png","icon-180.png","icon-192.png","icon-512-maskable.png","icon-512.png","index.html","launch/launch-1179x2556.png","launch/launch-1206x2622.png","launch/launch-1290x2796.png","launch/launch-1320x2868.png","launch/launch-2556x1179.png","launch/launch-2622x1206.png","launch/launch-2796x1290.png","launch/launch-2868x1320.png","lib/fb.js","manifest.json","room.glb","room.json"];
 const NAV_WAIT_MS = 3000;
 
 self.addEventListener('install', (e) => {
