@@ -5,7 +5,7 @@
 // __V__ (a hash of the files) and __FILES__.
 // Notifications (Web Push, sent by the old app's Firebase functions): "about to wither", and later the
 // co-focus invites. iOS needs every push to show a notification; a tap brings the app to the front.
-const V = "d9ceaa04aca8", CACHE = 'ff2-' + V, FILES = ["./","hut.glb","hut.json","icon-180.png","icon-512.png","index.html","lib/fb.js","manifest.json","room.glb","room.json"];
+const V = "317530e9c561", CACHE = 'ff2-' + V, FILES = ["./","favicon-32.png","hut.glb","hut.json","icon-1024.png","icon-180.png","icon-192.png","icon-512-maskable.png","icon-512.png","index.html","launch/launch-1179x2556.png","launch/launch-1206x2622.png","launch/launch-1290x2796.png","launch/launch-1320x2868.png","launch/launch-2556x1179.png","launch/launch-2622x1206.png","launch/launch-2796x1290.png","launch/launch-2868x1320.png","lib/fb.js","manifest.json","room.glb","room.json"];
 const NAV_WAIT_MS = 3000;
 
 self.addEventListener('install', (e) => {
@@ -35,11 +35,15 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(caches.match(r, { cacheName: CACHE, ignoreSearch: true }).then((hit) => hit || fetch(r)));
 });
 
+// The app is called Laputa on the phone (Richard 2026-12-10). The deployed functions write their texts in
+// the phone's language and may still say the old name: it is swapped here, so no function has to be redeployed.
+const OLD_NAME = /Focus Forest|专注森林/g, NAME = 'Laputa';
+const named = (s) => String(s || '').replace(OLD_NAME, NAME);
 self.addEventListener('push', (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data && e.data.text() }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'Focus Forest', {
-    body: d.body || '', tag: d.tag || 'ff', icon: 'icon-180.png', badge: 'icon-180.png', data: { url: d.url || './?app' },
+  e.waitUntil(self.registration.showNotification(named(d.title) || NAME, {
+    body: named(d.body), tag: d.tag || 'ff', icon: 'icon-180.png', badge: 'icon-180.png', data: { url: d.url || './?app' },
   }));
 });
 self.addEventListener('notificationclick', (e) => {
